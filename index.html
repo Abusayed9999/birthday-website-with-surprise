@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy birthday, my love</title>
+<meta name="claude:search" content="A romantic birthday page that opens like a gift: a cake with candles to blow out, a birthday video, and a love letter. It ends with a surprise marriage proposal and a Yes button that sets off confetti. Deep wine-red night colours with rose and gold, floating hearts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a0a1c;--bg2:#4a0f2e;--rose:#ff7aa8;--pink:#ffd1e1;--gold:#ffcf6b;--ink:#fff3f7}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg) 70%);background-attachment:fixed;color:var(--ink);font:17px/1.6 Quicksand,system-ui,sans-serif;overflow-x:clip}
+#hearts{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.scene{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 18px;gap:20px}
+.scene.on{display:flex;animation:in .9s ease both}
+@keyframes in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+h1,h2{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.05;margin:0;color:var(--pink)}
+h1{font-size:clamp(52px,13vw,104px);text-shadow:0 0 30px #ff7aa880}
+h2{font-size:clamp(42px,10vw,72px)}
+p{margin:0;max-width:34em}
+.hint{color:#ffd1e1b0;font-size:15px}
+button{font:600 17px Quicksand,sans-serif;border:0;border-radius:999px;padding:14px 30px;min-height:48px;cursor:pointer;background:var(--rose);color:#3a0620;box-shadow:0 8px 24px #ff7aa860;transition:transform .2s}
+button:hover{transform:scale(1.05)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ghost{background:transparent;color:var(--pink);border:2px solid #ffd1e180;box-shadow:none}
+/* gift */
+#gift{width:min(220px,55vw);cursor:pointer;animation:wob 2.4s ease-in-out infinite;background:none;box-shadow:none;padding:0}
+@keyframes wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) scale(1.04)}}
+/* cake */
+#cake{width:min(300px,75vw);cursor:pointer;background:none;box-shadow:none;padding:0}
+.flame{transform-origin:center bottom;animation:flick .3s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scaleY(1.15) rotate(3deg)}}
+.out .flame{display:none}
+.smoke{opacity:0}.out .smoke{animation:smoke 1.6s ease-out forwards}
+@keyframes smoke{0%{opacity:.8;transform:none}100%{opacity:0;transform:translateY(-30px)}}
+/* video */
+.frame{width:min(520px,92vw);aspect-ratio:1;border-radius:22px;overflow:hidden;border:3px solid #ffd1e166;box-shadow:0 20px 60px #0008}
+video{width:100%;height:100%;display:block;background:#000}
+/* letter */
+.letter{background:#fff3f7;color:#4a0f2e;border-radius:16px;padding:28px 24px;max-width:560px;text-align:left;box-shadow:0 20px 60px #0007;font-size:17px}
+.letter h3{font-family:"Great Vibes",cursive;font-weight:400;font-size:40px;margin:0 0 8px;color:#c2185b}
+.letter p+p{margin-top:12px}
+/* ring */
+#ringbox{width:min(240px,60vw)}
+.lid{transform-box:fill-box;transform-origin:0 100%;transition:transform 1.2s cubic-bezier(.5,1.6,.5,1)}
+.open .lid{transform:translate(-14px,-40px) rotate(-28deg)}
+.ring{opacity:0;transition:opacity .8s .6s}.open .ring{opacity:1}
+.sparkle{animation:tw 1.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:center;min-height:70px}
+#no{position:relative;transition:transform .25s}
+.big{font-family:"Great Vibes",cursive;font-size:clamp(40px,9vw,64px);color:var(--gold)}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="hearts"></canvas>
+
+<section class="scene on" id="s1">
+  <h2>Someone has a surprise for you…</h2>
+  <button id="gift" aria-label="Open your gift">
+    <svg viewBox="0 0 200 200"><rect x="25" y="85" width="150" height="100" rx="8" fill="#ff7aa8"/><rect x="15" y="62" width="170" height="32" rx="6" fill="#ff9dbe"/><rect x="88" y="62" width="24" height="123" fill="#ffcf6b"/><path d="M100 62C70 20 40 40 60 60M100 62c30-42 60-22 40-2" stroke="#ffcf6b" stroke-width="12" fill="none" stroke-linecap="round"/></svg>
+  </button>
+  <p class="hint">Tap the gift to open it</p>
+</section>
+
+<section class="scene" id="s2">
+  <h1>Happy Birthday,<br><span class="name">my love</span></h1>
+  <button id="cake" aria-label="Blow out the candles">
+    <svg viewBox="0 0 300 260">
+      <ellipse cx="150" cy="240" rx="135" ry="14" fill="#0004"/>
+      <rect x="40" y="150" width="220" height="85" rx="12" fill="#ff9dbe"/>
+      <rect x="40" y="150" width="220" height="24" rx="12" fill="#fff3f7"/>
+      <path d="M40 170q18 18 36 0t36 0 36 0 36 0 36 0 40 0" stroke="#fff3f7" stroke-width="10" fill="none"/>
+      <rect x="70" y="95" width="160" height="60" rx="10" fill="#ff7aa8"/>
+      <rect x="70" y="95" width="160" height="16" rx="8" fill="#fff3f7"/>
+      <g id="candles"></g>
+    </svg>
+  </button>
+  <p class="hint" id="cakehint">Make a wish, then tap the cake to blow out the candles</p>
+  <button id="toVideo" style="visibility:hidden">I made something for you →</button>
+</section>
+
+<section class="scene" id="s3">
+  <h2>For you, always</h2>
+  <div class="frame"><video id="vid" src="video.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div>
+  <button id="toLetter">Keep going →</button>
+</section>
+
+<section class="scene" id="s4">
+  <div class="letter">
+    <h3>Dear <span class="name">my love</span>,</h3>
+    <p>Happy birthday to the most beautiful person I know, inside and out. Every day with you feels like a gift I didn't know I was allowed to have.</p>
+    <p>You make me laugh when I'm down, you make ordinary days feel special, and you make me want to be better. Thank you for being you.</p>
+    <p>I hope this year gives you everything you've been wishing for. But before you go… there's one more thing I want to ask you.</p>
+    <p style="text-align:right;font-family:'Great Vibes',cursive;font-size:28px;color:#c2185b">Forever yours ♥</p>
+  </div>
+  <button id="toAsk">One more surprise…</button>
+</section>
+
+<section class="scene" id="s5">
+  <svg id="ringbox" viewBox="0 0 240 220" aria-hidden="true">
+    <g class="ring">
+      <circle cx="120" cy="105" r="30" fill="none" stroke="#ffcf6b" stroke-width="8"/>
+      <path d="M120 58l14 14-14 16-14-16z" fill="#e8f7ff" stroke="#bfe6ff" stroke-width="2"/>
+      <path class="sparkle" d="M150 50l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/>
+      <path class="sparkle" d="M88 62l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" style="animation-delay:.7s"/>
+    </g>
+    <rect x="50" y="118" width="140" height="80" rx="10" fill="#8a1240"/>
+    <rect x="62" y="118" width="116" height="22" fill="#5a0a2a"/>
+    <rect class="lid" x="50" y="88" width="140" height="32" rx="10" fill="#a3184f"/>
+  </svg>
+  <h1 id="q" style="opacity:0;transition:opacity 1s 1.2s">Will you marry me?</h1>
+  <div class="row" id="answers" style="opacity:0;transition:opacity 1s 2s">
+    <button id="yes">Yes! 💍</button>
+    <button id="no" class="ghost">No</button>
+  </div>
+</section>
+
+<section class="scene" id="s6">
+  <h1>She said yes!</h1>
+  <p class="big">I love you, forever and always</p>
+  <p>Happy birthday, future wife. This is only the beginning of our story. ♥</p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js"></script>
+<script>
+{
+  // ✏️ Put her name here
+  const NAME = "my love";
+  document.querySelectorAll('.name').forEach(e => e.textContent = NAME);
+
+  const $ = id => document.getElementById(id);
+  const go = id => { document.querySelectorAll('.scene').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); scrollTo(0, 0); };
+  const boom = (o = {}) => window.confetti && confetti({ particleCount: 140, spread: 90, origin: { y: .6 }, colors: ['#ff7aa8', '#ffd1e1', '#ffcf6b', '#fff'], ...o });
+
+  // floating hearts
+  const cv = $('hearts'), cx = cv.getContext('2d');
+  let W, H, hs = [];
+  const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+  size(); addEventListener('resize', size);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (let i = 0; i < 26; i++) hs.push({ x: Math.random() * W, y: Math.random() * H, s: 6 + Math.random() * 14, v: .3 + Math.random() * .8, a: .15 + Math.random() * .35, w: Math.random() * 6 });
+  const heart = (x, y, s) => { cx.beginPath(); cx.moveTo(x, y + s / 4); cx.bezierCurveTo(x, y, x - s / 2, y, x - s / 2, y + s / 4); cx.bezierCurveTo(x - s / 2, y + s / 2, x, y + s * .7, x, y + s); cx.bezierCurveTo(x, y + s * .7, x + s / 2, y + s / 2, x + s / 2, y + s / 4); cx.bezierCurveTo(x + s / 2, y, x, y, x, y + s / 4); cx.fill(); };
+  const tick = t => {
+    cx.clearRect(0, 0, W, H);
+    for (const h of hs) {
+      h.y -= h.v; if (h.y < -30) { h.y = H + 20; h.x = Math.random() * W; }
+      cx.fillStyle = `rgba(255,122,168,${h.a})`;
+      heart(h.x + Math.sin(t / 900 + h.w) * 12, h.y, h.s);
+    }
+    if (!calm) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+
+  // candles
+  $('candles').innerHTML = [95, 125, 155, 185, 215].map((x, i) => `
+    <rect x="${x - 4}" y="62" width="8" height="34" rx="3" fill="${i % 2 ? '#ffcf6b' : '#fff3f7'}"/>
+    <path class="flame" d="M${x} 40q9 12 0 22q-9-10 0-22z" fill="#ffb347"/>
+    <path class="smoke" d="M${x} 58q-5-8 0-14t0-14" stroke="#fff9" stroke-width="2" fill="none"/>`).join('');
+
+  $('gift').onclick = () => { boom({ particleCount: 200 }); go('s2'); };
+
+  let blown = false;
+  $('cake').onclick = () => {
+    if (blown) return; blown = true;
+    $('cake').classList.add('out');
+    $('cakehint').textContent = 'Yay! Your wish is on its way ✨';
+    boom(); setTimeout(() => boom({ origin: { x: .2, y: .5 } }), 300); setTimeout(() => boom({ origin: { x: .8, y: .5 } }), 600);
+    $('toVideo').style.visibility = 'visible';
+  };
+  $('toVideo').onclick = () => { go('s3'); $('vid').play().catch(() => {}); };
+  $('toLetter').onclick = () => { $('vid').pause(); go('s4'); };
+  $('toAsk').onclick = () => {
+    go('s5');
+    setTimeout(() => { $('ringbox').classList.add('open'); $('q').style.opacity = 1; $('answers').style.opacity = 1; }, 400);
+  };
+
+  // the No button runs away
+  const noText = ['No', 'Are you sure?', 'Think again 🥺', 'Pretty please?', "You can't catch me", 'Just say yes!'];
+  let n = 0;
+  const dodge = e => {
+    e.preventDefault();
+    n++;
+    const b = $('no');
+    b.textContent = noText[n % noText.length];
+    b.style.transform = `translate(${(Math.random() - .5) * Math.min(260, innerWidth - 120)}px,${(Math.random() - .5) * 160}px) scale(${Math.max(.5, 1 - n * .08)})`;
+    $('yes').style.transform = `scale(${1 + n * .12})`;
+  };
+  $('no').addEventListener('pointerenter', dodge);
+  $('no').addEventListener('click', dodge);
+
+  $('yes').onclick = () => {
+    go('s6');
+    const end = Date.now() + 4000;
+    (function f() {
+      boom({ particleCount: 6, angle: 60, spread: 60, origin: { x: 0, y: .7 } });
+      boom({ particleCount: 6, angle: 120, spread: 60, origin: { x: 1, y: .7 } });
+      if (Date.now() < end) requestAnimationFrame(f);
+    })();
+    setTimeout(() => boom({ particleCount: 250, spread: 140, shapes: ['circle'] }), 800);
+  };
+}
+</script>
+</body>
+</html>
